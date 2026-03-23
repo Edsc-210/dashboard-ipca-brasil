@@ -1,0 +1,2 @@
+Este projeto analisa o comportamento da inflação brasileira desde 2000 utilizando dados públicos do Banco Central.
+O estudo inclui análise de picos inflacionários, tendências, médias móveis e classificação automática de regimes de inflação.
