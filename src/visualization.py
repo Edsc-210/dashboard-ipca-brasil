@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import os
 
 from src.processing import (
     calcular_media_movel,
@@ -55,4 +56,6 @@ def plot_ipca_completo(df):
 
     ax.margins(x=0)
     plt.tight_layout()
+    os.makedirs("output", exist_ok=True)
+    plt.savefig("output/grafico_ipca.png", dpi=300)
     plt.show()

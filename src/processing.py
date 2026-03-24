@@ -1,15 +1,6 @@
 import pandas as pd
 import numpy as np
 
-# Carregar dados
-df = pd.read_csv("data/ipca.csv")
-
-# Converter data
-df['data'] = pd.to_datetime(df['data'])
-
-# Ordenar
-df = df.sort_values("data")
-
 
 def calcular_ipca_12m(df, nome_coluna="valor"):
     
