@@ -14,7 +14,7 @@ from src.visualization import plot_ipca_completo
 # =========================
 st.set_page_config(page_title="Dashboard IPCA", layout="wide")
 
-st.title("📊 Dashboard IPCA Brasil")
+st.title("📊 Dashboard de Inflação - Brasil (IPCA)")
 
 # =========================
 # CARREGAR DADOS
@@ -64,6 +64,14 @@ df = calcular_media_movel(df, janela=12)
 df = calcular_ipca_12m(df)
 
 # =========================
+# MÉTRICAS
+# =========================
+col1, col2 = st.columns(2)
+
+col1.metric("Último IPCA (%)", round(df["valor"].iloc[-1], 2))
+col2.metric("IPCA 12 meses (%)", round(df["ipca_12m"].iloc[-1], 2))
+
+# =========================
 # GRÁFICO
 # =========================
 st.subheader("📈 Gráfico")
@@ -75,4 +83,8 @@ st.pyplot(fig)
 # TABELA
 # =========================
 st.subheader("📋 Dados filtrados")
+
+# 🔥 formatação melhor da data
+df["data"] = df["data"].dt.strftime("%Y-%m")
+
 st.dataframe(df.tail(10))
