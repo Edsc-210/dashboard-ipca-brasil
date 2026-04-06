@@ -23,7 +23,7 @@ df = pd.read_csv("data/ipca.csv")
 df["data"] = pd.to_datetime(df["data"])
 
 # =========================
-# 🔥 FILTRO INTERATIVO (CORRIGIDO)
+# FILTROS
 # =========================
 st.sidebar.header("Filtros")
 
@@ -37,19 +37,24 @@ datas = st.sidebar.date_input(
     max_value=data_max
 )
 
-# 👇 GARANTE que sempre tem duas datas
 if len(datas) == 2:
     data_inicio, data_fim = datas
 
-    # 🔥 CONVERSÃO CORRETA (RESOLVE O ERRO)
     data_inicio = pd.to_datetime(data_inicio)
     data_fim = pd.to_datetime(data_fim)
 
     df = filtrar_periodo(df, data_inicio, data_fim)
-
 else:
-    st.warning("Selecione um intervalo de datas válido.")
+    st.warning("Selecione um intervalo válido")
     st.stop()
+
+# =========================
+# OPÇÕES DO GRÁFICO
+# =========================
+st.sidebar.markdown("### Opções do gráfico")
+
+mostrar_6m = st.sidebar.checkbox("Média 6 meses", True)
+mostrar_12m = st.sidebar.checkbox("Média 12 meses", True)
 
 # =========================
 # PROCESSAMENTO
@@ -63,9 +68,8 @@ df = calcular_ipca_12m(df)
 # =========================
 st.subheader("📈 Gráfico")
 
-plot_ipca_completo(df)
-
-st.image("output/grafico_ipca.png")
+fig = plot_ipca_completo(df, mostrar_6m, mostrar_12m)
+st.pyplot(fig)
 
 # =========================
 # TABELA

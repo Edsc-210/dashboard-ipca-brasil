@@ -1,12 +1,56 @@
-Este projeto analisa o comportamento da inflação brasileira desde 2000 utilizando dados públicos do Banco Central.
-O estudo inclui análise de picos inflacionários, tendências, médias móveis e classificação automática de regimes de inflação.
+# 📊 Dashboard IPCA Brasil
 
-🔧 Desafios enfrentados
+Projeto de análise de dados econômicos com foco na inflação brasileira (IPCA), utilizando Python e Streamlit.
 
-- Problema com excesso de arquivos gerados no ambiente virtual (venv)
-  - Solução: uso correto de `.gitignore`
-  - Resultado: repositório limpo e leve
+---
 
-- Erro ao salvar gráficos com matplotlib
-  - Solução: criação automática da pasta `output/`
-  - Resultado: pipeline de visualização funcionando corretamente
+## 🎯 Objetivo
+
+Criar um dashboard interativo capaz de:
+
+- Visualizar a evolução da inflação no Brasil
+- Identificar períodos de crise econômica
+- Analisar tendências com médias móveis
+- Destacar picos inflacionários
+- Permitir filtragem dinâmica por período
+
+---
+
+## 🚀 Tecnologias utilizadas
+
+- Python
+- Pandas
+- Matplotlib
+- Streamlit
+
+---
+
+## 📈 Funcionalidades
+
+- 📊 Gráfico interativo do IPCA mensal
+- 📉 Médias móveis (6 e 12 meses)
+- 🎯 Destaque automático dos maiores picos
+- 📅 Filtro por período (interativo)
+- 🎛️ Controle de exibição das médias (checkbox)
+- 🌍 Destaque de eventos econômicos relevantes:
+  - Crise de 2008
+  - Crise brasileira (2015-2016)
+  - Pandemia (2020-2022)
+
+---
+
+## 🧠 Insights possíveis
+
+- Como a inflação se comportou durante crises
+- Tendência de alta ou queda ao longo do tempo
+- Comparação entre curto e médio prazo (médias móveis)
+- Identificação dos períodos mais críticos da economia
+
+---
+
+## ⚙️ Como executar o projeto
+
+1. Clone o repositório:
+
+```bash
+git clone <seu-repo>
